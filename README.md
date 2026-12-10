@@ -3,6 +3,19 @@
 订阅：SOP 步骤运行的「未命中/跳过」原因原文 → AI 给出编码建议 → 进入复核队列 → 人工决定后才回写正式 `skip_reason_code`。
 全部数据为虚构样例；不调用任何境外模型服务，模型网关地址与密钥只从环境变量读取，未配置时自动降级为接口桩（结果里 `stub=true`）。
 
+## 安装（Python 3.11 实测）
+
+需要可连接的 PostgreSQL（建表与查询都走它，不支持 SQLite）。依赖版本已固定，装完即可跑。
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+`requirements.txt` 固定版本：fastapi 0.166.0、uvicorn 0.56.0、SQLAlchemy 2.1.10、psycopg[binary] 3.3.10、alembic 1.20.1、pytest 9.2.0、httpx 0.29.0、pydantic 2.14.4。
+
 ## 目录
 
 ```
