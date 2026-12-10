@@ -5,3 +5,4 @@ __pycache__/
 venv/
 *.egg-info/
 .env
+evidence/_pytest_eval.json

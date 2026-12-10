@@ -30,18 +30,18 @@ def test_dataset_shape():
         assert r["template_name"] and r["step_name"] and r["skip_reason_text"]
 
 
-def test_eval_script_outputs_accuracy_and_12_recalls(session, org_id, site_id):
+def test_eval_script_outputs_accuracy_and_12_recalls(session, org_id, site_id, tmp_path):
     seed_codes(session, org_id, site_id)
     seed_runs(session, org_id, site_id, read_dataset())
     session.commit()
 
     proc = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "evaluate.py"),
-         "--org-id", str(org_id), "--json-out", str(ROOT / "evidence" / "_pytest_eval.json")],
+         "--org-id", str(org_id), "--json-out", str(tmp_path / "eval_report.json")],
         cwd=str(ROOT), capture_output=True, text=True, timeout=300,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
-    report = json.loads((ROOT / "evidence" / "_pytest_eval.json").read_text(encoding="utf-8"))
+    report = json.loads((tmp_path / "eval_report.json").read_text(encoding="utf-8"))
 
     assert report["n"] == 150
     assert 0.0 <= report["accuracy"] <= 1.0
