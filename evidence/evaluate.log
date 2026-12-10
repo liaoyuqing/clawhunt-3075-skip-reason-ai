@@ -1,0 +1,18 @@
+$ scripts/evaluate.py --org-id 2f6a5a55-1111-4a2b-9d6c-000000307500 --json-out evidence/eval_report.json --md-out docs/eval_report.md
+exit=0
+accuracy=0.9000 correct=135/150 provider=stub-gateway stub=True
+recall=0.7500 code=asset_unready support=12 hit=9
+recall=0.7692 code=budget_exceeded support=13 hit=10
+recall=0.7500 code=compliance_block support=12 hit=9
+recall=0.8947 code=customer_cancelled support=19 hit=17
+recall=1.0000 code=customer_unreachable support=5 hit=5
+recall=1.0000 code=document_missing support=13 hit=13
+recall=1.0000 code=policy_change support=12 hit=12
+recall=0.8333 code=scheduling_clash support=12 hit=10
+recall=0.8462 code=staff_unavailable support=13 hit=11
+recall=1.0000 code=system_error support=13 hit=13
+recall=1.0000 code=venue_conflict support=13 hit=13
+recall=1.0000 code=other_with_text support=13 hit=13
+threshold=0.50 auto_accuracy=0.9104 coverage=0.8933
+json=evidence/eval_report.json
+md=docs/eval_report.md

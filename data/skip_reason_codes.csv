@@ -1,0 +1,15 @@
+code,name,is_active,sort_order
+customer_cancelled,客户取消/改期,1,10
+staff_unavailable,人手/排班不足,1,20
+venue_conflict,场地占用冲突,1,30
+document_missing,资料/附件缺失,1,40
+system_error,系统故障,1,50
+budget_exceeded,预算超限,1,60
+policy_change,政策/规则调整,1,70
+compliance_block,合规审批未通过,1,80
+asset_unready,资源/物料未就绪,1,90
+scheduling_clash,排期撞期,1,100
+customer_unreachable,客户失联/联系不上,1,110
+no_response,对方无响应（历史编码，已停用）,0,120
+duplicate_request,重复请求（历史编码，已停用）,0,130
+other_with_text,其他（含原文）,1,140

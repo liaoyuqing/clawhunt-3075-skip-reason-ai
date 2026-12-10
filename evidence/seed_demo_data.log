@@ -1,0 +1,3 @@
+$ scripts/seed_demo_data.py --org-id 2f6a5a55-1111-4a2b-9d6c-000000307500 --reset
+exit=0
+seeded org=2f6a5a55-1111-4a2b-9d6c-000000307500 site=55eaf545-0d60-5605-a9c6-c9cbfadde500

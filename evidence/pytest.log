@@ -1,0 +1,47 @@
+$ -m pytest -q -p no:cacheprovider -rA
+exit=0
+..........................................                               [100%]
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_ac1_eval.py::test_dataset_shape
+PASSED tests/test_ac1_eval.py::test_eval_script_outputs_accuracy_and_12_recalls
+PASSED tests/test_ac1_eval.py::test_eval_script_without_org_fails_loudly
+PASSED tests/test_ac1_eval.py::test_zero_recall_code_still_reported
+PASSED tests/test_ac2_whitelist.py::test_unknown_code_is_stored_as_other_with_text
+PASSED tests/test_ac2_whitelist.py::test_inactive_code_is_stored_as_other_with_text
+PASSED tests/test_ac2_whitelist.py::test_case_mismatch_code_is_stored_as_other_with_text
+PASSED tests/test_ac2_whitelist.py::test_broken_json_and_non_string_code_fall_back
+PASSED tests/test_ac2_whitelist.py::test_valid_code_passes_through
+PASSED tests/test_ac2_whitelist.py::test_normalize_code_rejects_bool_and_whitespace
+PASSED tests/test_ac2_whitelist.py::test_parse_ai_json_tolerates_fence_and_noise
+PASSED tests/test_ac2_whitelist.py::test_prompt_contains_only_active_codes
+PASSED tests/test_ac3_queue_only.py::test_batch_only_writes_review_queue
+PASSED tests/test_ac3_queue_only.py::test_step_run_unchanged_until_accept_then_written
+PASSED tests/test_ac3_queue_only.py::test_reject_never_writes_step_run
+PASSED tests/test_ac3_queue_only.py::test_edit_writes_chosen_code_only_after_decision
+PASSED tests/test_ac3_queue_only.py::test_counterexample_batch_touching_step_run_is_detected
+PASSED tests/test_ac3_queue_only.py::test_no_money_fields_touched
+PASSED tests/test_ac4_no_foreign.py::test_no_foreign_model_endpoint_in_code_or_config
+PASSED tests/test_ac4_no_foreign.py::test_no_hardcoded_gateway_url_or_key_defaults
+PASSED tests/test_ac4_no_foreign.py::test_gateway_address_and_key_come_from_env_only
+PASSED tests/test_ac4_no_foreign.py::test_missing_database_url_fails_loudly
+PASSED tests/test_ac4_no_foreign.py::test_invalid_schema_identifier_rejected
+PASSED tests/test_ac4_no_foreign.py::test_schema_is_injected_not_hardcoded
+PASSED tests/test_ac4_no_foreign.py::test_unreachable_gateway_falls_back_to_stub
+PASSED tests/test_ac4_no_foreign.py::test_api_decision_requires_org_and_reviewer_headers
+PASSED tests/test_api_decision.py::test_accept_via_http_writes_code_after_decision
+PASSED tests/test_api_decision.py::test_reject_via_http_keeps_step_run
+PASSED tests/test_api_decision.py::test_edit_via_http_requires_active_code
+PASSED tests/test_api_decision.py::test_invalid_decision_and_double_decide
+PASSED tests/test_api_decision.py::test_review_from_other_org_is_invisible
+PASSED tests/test_api_decision.py::test_priority_flag_marks_low_confidence
+PASSED tests/test_config_url.py::test_password_with_hash_is_preserved
+PASSED tests/test_config_url.py::test_search_path_carries_schema
+PASSED tests/test_config_url.py::test_query_params_and_plain_password
+PASSED tests/test_config_url.py::test_invalid_schema_identifier_rejected[9abc]
+PASSED tests/test_config_url.py::test_invalid_schema_identifier_rejected[bad-schema;drop]
+PASSED tests/test_config_url.py::test_invalid_schema_identifier_rejected[a b]
+PASSED tests/test_config_url.py::test_invalid_schema_identifier_rejected[schema"x]
+PASSED tests/test_config_url.py::test_missing_schema_falls_back_to_default
+PASSED tests/test_helpers_tx.py::test_test_session_and_app_share_schema
+PASSED tests/test_helpers_tx.py::test_test_session_is_inside_declared_schema

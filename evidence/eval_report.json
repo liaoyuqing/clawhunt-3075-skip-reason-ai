@@ -1,0 +1,222 @@
+{
+  "n": 150,
+  "missing_in_db": 0,
+  "correct": 135,
+  "accuracy": 0.9,
+  "provider": "stub-gateway",
+  "stub": true,
+  "per_code": [
+    {
+      "code": "asset_unready",
+      "support": 12,
+      "hit": 9,
+      "recall": 0.75,
+      "precision": 1.0
+    },
+    {
+      "code": "budget_exceeded",
+      "support": 13,
+      "hit": 10,
+      "recall": 0.7692,
+      "precision": 1.0
+    },
+    {
+      "code": "compliance_block",
+      "support": 12,
+      "hit": 9,
+      "recall": 0.75,
+      "precision": 1.0
+    },
+    {
+      "code": "customer_cancelled",
+      "support": 19,
+      "hit": 17,
+      "recall": 0.8947,
+      "precision": 0.9444
+    },
+    {
+      "code": "customer_unreachable",
+      "support": 5,
+      "hit": 5,
+      "recall": 1.0,
+      "precision": 0.8333
+    },
+    {
+      "code": "document_missing",
+      "support": 13,
+      "hit": 13,
+      "recall": 1.0,
+      "precision": 0.8125
+    },
+    {
+      "code": "policy_change",
+      "support": 12,
+      "hit": 12,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "scheduling_clash",
+      "support": 12,
+      "hit": 10,
+      "recall": 0.8333,
+      "precision": 1.0
+    },
+    {
+      "code": "staff_unavailable",
+      "support": 13,
+      "hit": 11,
+      "recall": 0.8462,
+      "precision": 0.7333
+    },
+    {
+      "code": "system_error",
+      "support": 13,
+      "hit": 13,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "code": "venue_conflict",
+      "support": 13,
+      "hit": 13,
+      "recall": 1.0,
+      "precision": 0.8125
+    },
+    {
+      "code": "other_with_text",
+      "support": 13,
+      "hit": 13,
+      "recall": 1.0,
+      "precision": 0.8125
+    }
+  ],
+  "thresholds": [
+    {
+      "threshold": 0.3,
+      "auto_count": 150,
+      "auto_coverage": 1.0,
+      "auto_accuracy": 0.9,
+      "review_count": 0,
+      "review_rate": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "auto_count": 134,
+      "auto_coverage": 0.8933,
+      "auto_accuracy": 0.9104,
+      "review_count": 16,
+      "review_rate": 0.1067
+    },
+    {
+      "threshold": 0.55,
+      "auto_count": 134,
+      "auto_coverage": 0.8933,
+      "auto_accuracy": 0.9104,
+      "review_count": 16,
+      "review_rate": 0.1067
+    },
+    {
+      "threshold": 0.6,
+      "auto_count": 134,
+      "auto_coverage": 0.8933,
+      "auto_accuracy": 0.9104,
+      "review_count": 16,
+      "review_rate": 0.1067
+    },
+    {
+      "threshold": 0.65,
+      "auto_count": 134,
+      "auto_coverage": 0.8933,
+      "auto_accuracy": 0.9104,
+      "review_count": 16,
+      "review_rate": 0.1067
+    },
+    {
+      "threshold": 0.66,
+      "auto_count": 134,
+      "auto_coverage": 0.8933,
+      "auto_accuracy": 0.9104,
+      "review_count": 16,
+      "review_rate": 0.1067
+    },
+    {
+      "threshold": 0.7,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.72,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.75,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.8,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.85,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.9,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.93,
+      "auto_count": 76,
+      "auto_coverage": 0.5067,
+      "auto_accuracy": 1.0,
+      "review_count": 74,
+      "review_rate": 0.4933
+    },
+    {
+      "threshold": 0.95,
+      "auto_count": 16,
+      "auto_coverage": 0.1067,
+      "auto_accuracy": 1.0,
+      "review_count": 134,
+      "review_rate": 0.8933
+    },
+    {
+      "threshold": 0.97,
+      "auto_count": 4,
+      "auto_coverage": 0.0267,
+      "auto_accuracy": 1.0,
+      "review_count": 146,
+      "review_rate": 0.9733
+    }
+  ],
+  "recommendation": {
+    "threshold": 0.5,
+    "auto_accuracy": 0.9104,
+    "auto_coverage": 0.8933,
+    "note": "自动准确率>=90% 前提下覆盖率最高的阈值，低于该值的建议标记需重点复核"
+  }
+}

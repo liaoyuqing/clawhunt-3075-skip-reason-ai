@@ -1,0 +1,3 @@
+$ scripts/migrate.py
+exit=0
+migrated schema=c3075_logs
