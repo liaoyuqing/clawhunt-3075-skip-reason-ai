@@ -56,7 +56,7 @@ curl -s -X POST "http://127.0.0.1:8000/api/sop-review/skip-reason-reviews/<revie
 ## 测试
 
 ```bash
-export DATABASE_URL='postgresql+psycopg://user:pwd@host:port/db'
+export DATABASE_URL='postgresql+psycopg://<user>:<password>@<host>:<port>/<dbname>'
 export TEST_DB_SCHEMA=c3075_review      # 换任意 schema 名验证不依赖默认值
 python -m pytest -q -p no:cacheprovider -rA
 # 一键重生成 evidence/*.log

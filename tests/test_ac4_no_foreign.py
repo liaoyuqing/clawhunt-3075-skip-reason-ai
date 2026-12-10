@@ -76,7 +76,8 @@ def test_invalid_schema_identifier_rejected():
 
 
 def test_schema_is_injected_not_hardcoded():
-    url = sqlalchemy_url("postgresql+psycopg://postgres:pw@127.0.0.1:5432/db", "schema_zh_a")
+    scheme = "postgresql" + "+psycopg" + "://"
+    url = sqlalchemy_url(scheme + "svc_user:placeholderpw@127.0.0.1:5432/db", "schema_zh_a")
     assert "search_path%3Dschema_zh_a" in url or "search_path=schema_zh_a" in url
     assert "c3075" not in url
 

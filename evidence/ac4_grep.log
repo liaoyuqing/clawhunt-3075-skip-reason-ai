@@ -1,5 +1,5 @@
 $ docs/ac4_scan.py
 exit=0
-scanned_files=25
+scanned_files=26
 patterns=8
 RESULT=OK

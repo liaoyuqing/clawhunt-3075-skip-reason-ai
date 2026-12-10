@@ -40,13 +40,14 @@ def main() -> int:
     rc |= _run("migrate.log", [py, "scripts/migrate.py"], env)
     rc |= _run("seed_demo_data.log",
                [py, "scripts/seed_demo_data.py", "--org-id", org, "--reset"], env)
+    # dry-run 放在正式批处理之前：它不写库，先证明“预览不落库”，再做真实排队
+    rc |= _run("batch_classify_dry_run.log",
+               [py, "scripts/batch_classify.py", "--org-id", org, "--limit", "5", "--dry-run"], env)
     rc |= _run("batch_classify.log",
                [py, "scripts/batch_classify.py", "--org-id", org, "--limit", "200"], env)
     rc |= _run("evaluate.log",
                [py, "scripts/evaluate.py", "--org-id", org,
                 "--json-out", "evidence/eval_report.json", "--md-out", "docs/eval_report.md"], env)
-    rc |= _run("batch_classify_dry_run.log",
-               [py, "scripts/batch_classify.py", "--org-id", org, "--limit", "5", "--dry-run"], env)
     rc |= _run("ac4_grep.log", [py, "docs/ac4_scan.py"], env)
     return rc
 

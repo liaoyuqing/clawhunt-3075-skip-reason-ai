@@ -14,11 +14,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sqlalchemy import delete  # noqa: E402
+from sqlalchemy import delete, select  # noqa: E402
 
 from app.config import Settings  # noqa: E402
 from app.db import session_scope  # noqa: E402
-from app.models.sop import SopSkipReason, SopStepRun  # noqa: E402
+from app.models.sop import SopSkipReason, SopSkipReasonReview, SopStepRun  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,6 +33,10 @@ def main(argv: list[str] | None = None) -> int:
     settings = Settings.from_env()
     with session_scope(settings) as session:
         if args.reset:
+            # 先删复核队列（外键指向 sop_step_run），再删步骤运行与编码表；目标表只有这三张，不碰别的业务表
+            step_ids = select(SopStepRun.id).where(SopStepRun.org_id == org_id)
+            session.execute(delete(SopSkipReasonReview).where(SopSkipReasonReview.org_id == org_id))
+            session.execute(delete(SopSkipReasonReview).where(SopSkipReasonReview.step_run_id.in_(step_ids)))
             session.execute(delete(SopStepRun).where(SopStepRun.org_id == org_id))
             session.execute(delete(SopSkipReason).where(SopSkipReason.org_id == org_id))
         with (ROOT / "data" / "skip_reason_codes.csv").open(encoding="utf-8", newline="") as fh:

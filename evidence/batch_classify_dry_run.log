@@ -1,8 +1,8 @@
 $ scripts/batch_classify.py --org-id 2f6a5a55-1111-4a2b-9d6c-000000307500 --limit 5 --dry-run
 exit=0
 {
-  "scanned": 0,
-  "queued": 0,
+  "scanned": 5,
+  "queued": 5,
   "fallback_forced": 0,
   "priority": 0,
   "write_targets": [
